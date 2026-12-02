@@ -30,10 +30,9 @@ equivalent (`respSCM_discretePositive`, `respSCM_obsEquiv`), and their post-inte
 are the PearlDoCalculus ones (`respSCM_doKernelY_singleton`), so they differ at the lifted
 assignment (`liftVals`).
 
-The hypothesis that every observed node has a latent parent is needed in this form: in a
-positive model, an observed node with no latent parent has a one-point value space, so a query
-whose outcomes have no latent parent is identified for every such family even when the
-algorithm returns false.
+The hypothesis that every observed node has a latent parent is not proved necessary here.
+`notes/part-b-analysis.md` on the branch `bridge-notes` gives a counterexample, not formalized,
+showing that it cannot simply be dropped.
 
 ## Main results
 
