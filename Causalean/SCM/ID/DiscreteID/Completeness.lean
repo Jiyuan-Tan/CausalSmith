@@ -10,6 +10,7 @@ public import Causalean.SCM.ID.DiscreteID.Completeness.PearlLift
 public import Causalean.SCM.ID.DiscreteID.Completeness.PearlMass
 public import Causalean.SCM.ID.DiscreteID.Completeness.PearlRecursion
 public import Causalean.SCM.ID.DiscreteID.Completeness.PearlSplit
+public import Causalean.SCM.ID.DiscreteID.Completeness.RespDo
 public import Causalean.SCM.ID.DiscreteID.Completeness.RespModel
 public import Causalean.SCM.ID.DiscreteID.Completeness.RespObs
 public import PearlDoCalculus.Hedge.Complete
@@ -47,5 +48,6 @@ matching finite sums on PearlDoCalculus's side. `RespModel` turns a PearlDoCalcu
 translated graph into a Causalean model on the same graph (`respSCM`), when every observed node
 has a latent parent: the noise of each observed node moves into response functions carried by a
 chosen latent parent. `RespObs` shows that the response model has the same observed law, so
-positivity and observational equivalence carry over.
+positivity and observational equivalence carry over; `RespDo` shows that it has the same
+interventional laws.
 -/
