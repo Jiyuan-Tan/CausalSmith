@@ -1,6 +1,7 @@
 module
 
 public import Causalean.SCM.ID.DiscreteID.Completeness.CheckerAgreement
+public import Causalean.SCM.ID.DiscreteID.Completeness.LatentSum
 public import Causalean.SCM.ID.DiscreteID.Completeness.PearlClosure
 public import Causalean.SCM.ID.DiscreteID.Completeness.PearlComponent
 public import Causalean.SCM.ID.DiscreteID.Completeness.PearlGraph
@@ -33,4 +34,7 @@ The supporting files compare the two checks step by step: closures and fuel on t
 PearlDoCalculus side (`PearlClosure`), observed sets lifted with their latent parents and
 the ancestor step (`PearlLift`), c-components (`PearlComponent`), the IDENTIFY recursion
 (`PearlRecursion`) and the split graph against the cut graph (`PearlSplit`).
+
+Toward the same converse for Causalean's own `IdentifiableUnder`, `LatentSum` writes the
+observational point mass of a finite structural causal model as a sum over latent values.
 -/
