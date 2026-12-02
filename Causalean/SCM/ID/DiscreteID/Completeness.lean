@@ -1,6 +1,7 @@
 module
 
 public import Causalean.SCM.ID.DiscreteID.Completeness.CheckerAgreement
+public import Causalean.SCM.ID.DiscreteID.Completeness.DoLatentSum
 public import Causalean.SCM.ID.DiscreteID.Completeness.LatentSum
 public import Causalean.SCM.ID.DiscreteID.Completeness.PearlClosure
 public import Causalean.SCM.ID.DiscreteID.Completeness.PearlComponent
@@ -36,5 +37,7 @@ the ancestor step (`PearlLift`), c-components (`PearlComponent`), the IDENTIFY r
 (`PearlRecursion`) and the split graph against the cut graph (`PearlSplit`).
 
 Toward the same converse for Causalean's own `IdentifiableUnder`, `LatentSum` writes the
-observational point mass of a finite structural causal model as a sum over latent values.
+observational point mass of a finite structural causal model as a sum over latent values,
+and `DoLatentSum` does the same for the post-intervention outcome law (the truncated
+factorisation, with the intervened variables pinned to their values).
 -/
