@@ -173,8 +173,8 @@ when the effect of the intervention on the outcome indices is identifiable in th
 PearlDoCalculus's `Identification.Identifiable` on the translated graph: identifiable from
 the law of the observed variables in every model on the translated graph, for every choice
 of nonempty value types](goal). Identifiability here is PearlDoCalculus's notion, not
-Causalean's own `IdentifiableUnder`; the same statement for `IdentifiableUnder` is the next
-part of the work.
+Causalean's own `IdentifiableUnder`; the same statement for `IdentifiableUnder`, when every
+observed node has a latent parent, is `idAlgorithm_eq_true_iff_identifiableUnder`.
 
 The observed set is the set of variables whose random copy is observed. The direction from
 left to right is a second proof of soundness; the direction from right to left is the

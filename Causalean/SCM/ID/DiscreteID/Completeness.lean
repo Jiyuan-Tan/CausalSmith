@@ -3,6 +3,7 @@ module
 public import Causalean.SCM.ID.DiscreteID.Completeness.CheckerAgreement
 public import Causalean.SCM.ID.DiscreteID.Completeness.DoLatentSum
 public import Causalean.SCM.ID.DiscreteID.Completeness.LatentSum
+public import Causalean.SCM.ID.DiscreteID.Completeness.NotIdentifiable
 public import Causalean.SCM.ID.DiscreteID.Completeness.PearlClosure
 public import Causalean.SCM.ID.DiscreteID.Completeness.PearlComponent
 public import Causalean.SCM.ID.DiscreteID.Completeness.PearlGraph
@@ -49,5 +50,7 @@ translated graph into a Causalean model on the same graph (`respSCM`), when ever
 has a latent parent: the noise of each observed node moves into response functions carried by a
 chosen latent parent. `RespObs` shows that the response model has the same observed law, so
 positivity and observational equivalence carry over; `RespDo` shows that it has the same
-interventional laws.
+interventional laws. `NotIdentifiable` puts these together: when every observed node has a
+latent parent, `idAlgorithm` returns true exactly when the query is `IdentifiableUnder` the
+standard positive models for every finite family of value spaces with an inhabited class.
 -/
