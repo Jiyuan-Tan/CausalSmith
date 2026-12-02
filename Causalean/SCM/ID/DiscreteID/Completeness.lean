@@ -1,6 +1,7 @@
 module
 
 public import Causalean.SCM.ID.DiscreteID.Completeness.PearlClosure
+public import Causalean.SCM.ID.DiscreteID.Completeness.PearlComponent
 public import Causalean.SCM.ID.DiscreteID.Completeness.PearlGraph
 public import Causalean.SCM.ID.DiscreteID.Completeness.PearlLift
 public import PearlDoCalculus.Hedge.Complete
