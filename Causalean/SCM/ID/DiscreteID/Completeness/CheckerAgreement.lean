@@ -169,14 +169,16 @@ graph](hyp:G,hG), [an intervention set](hyp:X) [whose random copies are
 observed](hyp:hX), [an outcome set of observed nodes](hyp:Y,hY) [containing no random copy
 of an intervened variable](hyp:hXY), and [a fuel amount](hyp:fuel) [at least the number of
 base variables plus one](hyp:hfuel), [Causalean's executable ID checker says yes exactly
-when the effect of the intervention on the outcome indices is identifiable from the law of
-the observed variables in every model on the translated graph, for every choice of nonempty
-value types](goal).
+when the effect of the intervention on the outcome indices is identifiable in the sense of
+PearlDoCalculus's `Identification.Identifiable` on the translated graph: identifiable from
+the law of the observed variables in every model on the translated graph, for every choice
+of nonempty value types](goal). Identifiability here is PearlDoCalculus's notion, not
+Causalean's own `IdentifiableUnder`; the same statement for `IdentifiableUnder` is the next
+part of the work.
 
-Identifiability here is PearlDoCalculus's `Identification.Identifiable`, on the translated
-graph with the observed variables as observed set. The direction from left to right is a
-second proof of soundness; the direction from right to left is the completeness of
-`idAlgorithm`. -/
+The observed set is the set of variables whose random copy is observed. The direction from
+left to right is a second proof of soundness; the direction from right to left is the
+completeness of `idAlgorithm`. -/
 theorem idAlgorithm_eq_true_iff_identifiable (G : SWIGGraph N) (hG : G.isStandard)
     (X : Finset N) (Y : Finset (SWIGNode N)) (hX : ∀ d ∈ X, SWIGNode.random d ∈ G.observed)
     (hY : Y ⊆ G.observed) (hXY : ∀ d ∈ X, SWIGNode.random d ∉ Y)
