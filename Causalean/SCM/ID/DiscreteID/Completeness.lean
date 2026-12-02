@@ -5,6 +5,7 @@ public import Causalean.SCM.ID.DiscreteID.Completeness.PearlComponent
 public import Causalean.SCM.ID.DiscreteID.Completeness.PearlGraph
 public import Causalean.SCM.ID.DiscreteID.Completeness.PearlLift
 public import Causalean.SCM.ID.DiscreteID.Completeness.PearlRecursion
+public import Causalean.SCM.ID.DiscreteID.Completeness.PearlSplit
 public import PearlDoCalculus.Hedge.Complete
 
 /-! # Completeness of the ID algorithm
