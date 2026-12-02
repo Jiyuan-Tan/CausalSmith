@@ -103,30 +103,32 @@ def RespΩ (α : N → Type v) (n : N) : Type (max u v) :=
 
 variable (α : N → Type v)
 
-/-- [The response-function value types](hyp:G,hlat,α) carry [the discrete σ-algebra](goal). -/
+/-- [The response-function value type of a variable](hyp:G,hlat,α,n) carries [the discrete
+σ-algebra](goal). -/
 instance instMeasurableSpaceRespΩ (n : N) : MeasurableSpace (RespΩ G hlat α n) := ⊤
 
-/-- [The response-function value types](hyp:G,hlat,α) [have measurable singletons](goal). -/
+/-- [The response-function value type of a variable](hyp:G,hlat,α,n) [has measurable
+singletons](goal). -/
 instance instMeasurableSingletonClassRespΩ (n : N) :
     MeasurableSingletonClass (RespΩ G hlat α n) :=
   ⟨fun _ => MeasurableSpace.measurableSet_top⟩
 
-/-- [The response-function value types over finite value types](hyp:G,hlat,α) [are
-finite](goal). -/
+/-- [The response-function value type of a variable, over finite value types](hyp:G,hlat,α,n)
+[is finite](goal). -/
 instance instFintypeRespΩ [∀ n, Fintype (α n)] [∀ n, DecidableEq (α n)] (n : N) :
     Fintype (RespΩ G hlat α n) :=
   inferInstanceAs (Fintype (α n × RespFns G hlat α n))
 
-/-- [The response-function value types over nonempty value types](hyp:G,hlat,α) [are
-nonempty](goal). -/
+/-- [The response-function value type of a variable, over nonempty value types](hyp:G,hlat,α,n)
+[is nonempty](goal). -/
 instance instNonemptyRespΩ [∀ n, Nonempty (α n)] (n : N) : Nonempty (RespΩ G hlat α n) :=
   inferInstanceAs (Nonempty (α n × RespFns G hlat α n))
 
 variable {α}
 
 /-- For [a SWIG graph](hyp:G) in which [every observed node has a latent parent](hyp:hlat),
-[a base variable](hyp:n) and [a base variable whose random copy is observed](hyp:hn), [no
-observed variable chose it as latent parent](goal). -/
+[a base variable whose random copy is observed](hyp:n,hn) [is not the latent parent chosen
+by](goal) [any observed variable](hyp:w,hw). -/
 theorem not_latPar_eq_of_observed {n w : N} (hn : SWIGNode.random n ∈ G.observed)
     (hw : SWIGNode.random w ∈ G.observed) : latPar G hlat w ≠ n := by
   intro h

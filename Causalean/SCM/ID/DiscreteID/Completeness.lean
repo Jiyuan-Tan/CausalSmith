@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Johan. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Johan, Claude
+-/
+
 module
 
 public import Causalean.SCM.ID.DiscreteID.Completeness.CheckerAgreement
@@ -18,10 +24,10 @@ public import PearlDoCalculus.Hedge.Complete
 
 /-! # Completeness of the ID algorithm
 
-Causalean proves only the soundness of its executable ID checker: `idAlgorithm_sound`
-(in `Causalean.SCM.ID.DiscreteID.Checker`) says that a `true` answer identifies the
-interventional query, and a `false` answer carries no nonidentifiability claim. The
-converse, completeness, is proved in the vendored PearlDoCalculus library
+Outside this directory, Causalean proves only the soundness of its executable ID checker:
+`idAlgorithm_sound` (in `Causalean.SCM.ID.DiscreteID.Checker`) says that a `true` answer
+identifies the interventional query, and a `false` answer carries no nonidentifiability
+claim. The converse, completeness, is proved in the vendored PearlDoCalculus library
 (`third_party/PearlDoCalculus`, tag `v4.285`) for its own ID check: `Hedge.idCheck_iff`
 says that, when the latent nodes are roots, the check says yes exactly when
 `P(Y | do(X))` is identifiable for every choice of value types.

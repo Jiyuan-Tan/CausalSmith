@@ -179,8 +179,8 @@ def latOf (uL : ∀ m : LatIdx G, α m.1) (r : ∀ m : LatIdx G, RespFns G hlat 
   Equiv.piCongrLeft (fun w : {w // w ∈ G.unobserved} => swigΩ (RespΩ G hlat α) w.1)
     (latNodeEquiv G) (fun m => (respEquiv G hlat m.1).symm (uL m, r m))
 
-/-- [The latent assignment built from values and response functions](hyp:uL,r) [takes, at the
-random copy of a latent variable, the pair of that variable's value and response
+/-- [The latent assignment built from values and response functions](hyp:uL,r), at [the random
+copy of a latent variable](hyp:m,hm), [takes the pair of that variable's value and response
 functions](goal). -/
 theorem latOf_apply (uL : ∀ m : LatIdx G, α m.1) (r : ∀ m : LatIdx G, RespFns G hlat α m.1)
     {m : N} (hm : SWIGNode.random m ∈ G.unobserved) :
@@ -200,8 +200,8 @@ def latOfEquiv :
     (Equiv.piCongrLeft (fun w : {w // w ∈ G.unobserved} => swigΩ (RespΩ G hlat α) w.1)
       (latNodeEquiv G))
 
-/-- [The correspondence of latent assignments with pairs](hyp:G,hlat) [is the latent assignment
-built from the pair](goal). -/
+/-- [The correspondence of latent assignments with pairs](hyp:G,hlat), applied to [a
+pair](hyp:p), [is the latent assignment built from the pair](goal). -/
 theorem latOfEquiv_apply
     (p : (∀ m : LatIdx G, α m.1) × (∀ m : LatIdx G, RespFns G hlat α m.1)) :
     latOfEquiv G hlat p = latOf G hlat p.1 p.2 :=
@@ -597,9 +597,9 @@ theorem respSCM_discretePositive (hG : G.isStandard) (M : G.toPearlDAG.CausalMod
   unfold DiscreteID.singletonMass
   exact (respSCM_obsKernel_singleton G hlat hG M s x).trans_ne (hpos _)
 
-/-- **Observational equivalence transfers.** For [two PearlDoCalculus models on the translated
-graph with the same observed marginal](hyp:M₁,M₂,h), [their response models are observationally
-equivalent](goal). -/
+/-- **Observational equivalence transfers.** For [a standard graph](hyp:hG) and [two
+PearlDoCalculus models on the translated graph with the same observed marginal](hyp:M₁,M₂,h),
+[their response models are observationally equivalent](goal). -/
 theorem respSCM_obsEquiv (hG : G.isStandard) (M₁ M₂ : G.toPearlDAG.CausalModel α)
     (h : M₁.marginal G.pearlLatentsᶜ = M₂.marginal G.pearlLatentsᶜ) :
     obsEquiv (respSCM G hlat hG M₁) (respSCM G hlat hG M₂) := by

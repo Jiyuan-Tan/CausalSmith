@@ -16,8 +16,9 @@ derivation).  This file adds an **executable acceptance checker**: a computable
 fuel bound, together with `idAlgorithm_sound` — when the checker reports `true`,
 the interventional query is identified for a standard graph in the positive
 finite-discrete lane provided the compatible model class is inhabited.
-Only this one-sided implication is formalized: no sufficient-fuel converse or
-failure-to-hedge theorem gives `false` a nonidentifiability interpretation.
+This file formalizes only this one-sided implication. The converse, which gives
+`false` a nonidentifiability interpretation for enough fuel, is in
+`Causalean.SCM.ID.DiscreteID.Completeness`.
 
 * `cFactorReachableRecB` — computable, choice-free fuel-bounded IDENTIFY
   reachability (mirrors the inductive `CFactorReachableRec`, using

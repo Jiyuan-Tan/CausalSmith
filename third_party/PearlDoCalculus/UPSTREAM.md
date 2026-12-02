@@ -5,8 +5,8 @@ consumed by Causalean as the `pearldocalculus` Lake dependency. It supplies the
 **completeness of the ID algorithm** (`Hedge.idCheck_iff`, in
 `PearlDoCalculus/Hedge/Complete.lean`): when the latent nodes are roots, the ID check
 says yes exactly when `P(Y | do(X))` is identifiable for every choice of value types.
-Causalean proves only the soundness of its own checker (`idAlgorithm_sound`); this
-library is the base for the converse, the completeness of `idAlgorithm`
+On its own, Causalean proves only the soundness of its checker (`idAlgorithm_sound`);
+this library is the base for the converse, the completeness of `idAlgorithm`
 (`Causalean/SCM/ID/DiscreteID/Completeness.lean`).
 
 ## Upstream

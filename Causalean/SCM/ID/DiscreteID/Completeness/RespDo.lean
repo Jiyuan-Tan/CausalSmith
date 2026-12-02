@@ -67,7 +67,8 @@ def pinModel (M : D.CausalModel β) (X : Finset V)
   deq := M.deq
   kernel w p := if hw : w ∈ X then PMF.pure (x ⟨w, hw⟩) else M.kernel w p
 
-/-- [The kernel of the pinned model](hyp:M,X,x) [is the point mass at the pinned value on the
+/-- [The kernel of the pinned model](hyp:M,X,x) at [a vertex](hyp:w) and [parent values](hyp:p)
+[is the point mass at the pinned value on the
 set and the original kernel elsewhere](goal). -/
 theorem pinModel_kernel (M : D.CausalModel β) (X : Finset V)
     (x : PearlDoCalculus.DAG.CausalModel.Assignment (α := β) X) (w : V)
@@ -159,8 +160,8 @@ def obsLift (a : ∀ n : ObsIdx G, α n.1) : ValuesOn G.observed (swigΩ (RespΩ
   | ⟨SWIGNode.fixed _, h⟩ =>
     False.elim (by obtain ⟨k, hk⟩ := G.observed_is_random _ h; cases hk)
 
-/-- [The lifted observed assignment](hyp:a) [takes a given value at an observed node exactly when
-that value's first component is the variable's value](goal). -/
+/-- [The lifted observed assignment](hyp:a), at [an observed node](hyp:n,h), [takes a given
+value exactly when that value's first component is the variable's value](goal). -/
 theorem obsLift_eq_iff (a : ∀ n : ObsIdx G, α n.1) {n : N}
     (h : SWIGNode.random n ∈ G.observed) (ω : RespΩ G hlat α n) :
     obsLift G hlat a ⟨SWIGNode.random n, h⟩ = ω ↔ a ⟨n, h⟩ = rfst G hlat ω := by
@@ -203,8 +204,9 @@ def toPearlObsEquiv :
   left_inv _ := rfl
   right_inv _ := rfl
 
-/-- [The correspondence with assignments of the observed vertices](hyp:G) [is
-`toPearlObs`](goal). -/
+/-- [The correspondence with assignments of the observed vertices](hyp:G) sends [values of the
+observed variables](hyp:a) to [the same values indexed by the observed vertices of the
+translated graph](goal). -/
 @[simp] theorem toPearlObsEquiv_apply (a : ∀ n : ObsIdx G, α n.1) :
     toPearlObsEquiv G a = toPearlObs G a :=
   rfl
