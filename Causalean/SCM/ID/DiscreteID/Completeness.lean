@@ -1,8 +1,9 @@
 module
 
+public import Causalean.SCM.ID.DiscreteID.Completeness.PearlGraph
 public import PearlDoCalculus.Hedge.Complete
 
-/-! # Completeness of the ID algorithm (smoke test of the PearlDoCalculus import)
+/-! # Completeness of the ID algorithm
 
 Causalean proves only the soundness of its executable ID checker: `idAlgorithm_sound`
 (in `Causalean.SCM.ID.DiscreteID.Checker`) says that a `true` answer identifies the
@@ -12,11 +13,8 @@ converse, completeness, is proved in the vendored PearlDoCalculus library
 says that, when the latent nodes are roots, the check says yes exactly when
 `P(Y | do(X))` is identifiable for every choice of value types.
 
-This file will hold the bridge that transfers that converse to `idAlgorithm`. For now it
-contains no declarations: it only checks that a Causalean module can import the
-PearlDoCalculus library across the module system and see `Hedge.idCheck_iff`.
+This directory transfers that converse to `idAlgorithm`. The first step translates a
+standard SWIG graph into a PearlDoCalculus graph with root latents
+(`Completeness/PearlGraph.lean`); the later steps show that, with enough fuel,
+`idAlgorithm` and `IdAlgo.idCheck` on the translated graph give the same answer.
 -/
-
-public section
-
-#check Hedge.idCheck_iff
