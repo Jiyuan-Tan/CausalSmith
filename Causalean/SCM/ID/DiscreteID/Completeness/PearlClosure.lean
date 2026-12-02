@@ -118,14 +118,12 @@ inside it](hyp:C,hCT), when [both fuels exceed the size of the containing set](h
 
 Each recursive call of `identifyN` is on `ccIn G U A C ⊆ A ⊊ T`, so the recursion depth is
 at most `|T|`. -/
-theorem identifyN_eq_of_card_lt (G : PearlDoCalculus.DAG V) (U : Finset V) :
-    ∀ (n m : ℕ) (T C : Finset V), C ⊆ T → T.card < n → T.card < m →
-      identifyN G U n T C = identifyN G U m T C := by
-  intro n
-  induction n with
-  | zero => intro m T C _ hn; exact absurd hn (Nat.not_lt_zero _)
+theorem identifyN_eq_of_card_lt (G : PearlDoCalculus.DAG V) (U : Finset V) (n m : ℕ)
+    (T C : Finset V) (hCT : C ⊆ T) (hn : T.card < n) (hm : T.card < m) :
+    identifyN G U n T C = identifyN G U m T C := by
+  induction n generalizing m T C with
+  | zero => exact absurd hn (Nat.not_lt_zero _)
   | succ n ih =>
-    intro m T C hCT hn hm
     obtain ⟨m, rfl⟩ : ∃ k, m = k + 1 := Nat.exists_eq_succ_of_ne_zero (by omega)
     simp only [identifyN]
     by_cases h1 : ancIn G T C = C

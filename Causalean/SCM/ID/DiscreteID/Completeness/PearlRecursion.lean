@@ -68,17 +68,14 @@ nodes](hyp:T,hT) has [a target subset](hyp:C,hCT) with [a node](hyp:c₀,hc₀) 
 [every target node is bidirected-reachable in the graph induced on the target](hyp:hconn),
 [Causalean's fuel-bounded IDENTIFY check on the two sets gives the same answer as
 PearlDoCalculus's IDENTIFY on their lifts with the same fuel](goal). -/
-theorem cFactorReachableRecB_eq_identifyN (G : SWIGGraph N) (hG : G.isStandard) (n : ℕ) :
-    ∀ {T C : Finset (SWIGNode N)}, T ⊆ G.observed → C ⊆ T → ∀ {c₀ : SWIGNode N}, c₀ ∈ C →
-      (∀ c ∈ C, (G.induce C).bidirectedReachable c₀ c) →
-      cFactorReachableRecB G n T C =
-        identifyN G.toPearlDAG G.pearlLatents n (G.pearlLift T) (G.pearlLift C) := by
-  induction n with
-  | zero =>
-    intro T C _ _ _ _ _
-    simp [cFactorReachableRecB, identifyN]
+theorem cFactorReachableRecB_eq_identifyN (G : SWIGGraph N) (hG : G.isStandard) (n : ℕ)
+    {T C : Finset (SWIGNode N)} (hT : T ⊆ G.observed) (hCT : C ⊆ T) {c₀ : SWIGNode N}
+    (hc₀ : c₀ ∈ C) (hconn : ∀ c ∈ C, (G.induce C).bidirectedReachable c₀ c) :
+    cFactorReachableRecB G n T C =
+      identifyN G.toPearlDAG G.pearlLatents n (G.pearlLift T) (G.pearlLift C) := by
+  induction n generalizing T C c₀ with
+  | zero => simp [cFactorReachableRecB, identifyN]
   | succ n ih =>
-    intro T C hT hCT c₀ hc₀ hconn
     have hC : C ⊆ G.observed := hCT.trans hT
     have hAo : inducedAncestral G T C ⊆ G.observed :=
       (inducedAncestral_subset G T C).trans hT

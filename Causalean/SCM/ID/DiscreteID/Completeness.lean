@@ -19,8 +19,18 @@ converse, completeness, is proved in the vendored PearlDoCalculus library
 says that, when the latent nodes are roots, the check says yes exactly when
 `P(Y | do(X))` is identifiable for every choice of value types.
 
-This directory transfers that converse to `idAlgorithm`. The first step translates a
-standard SWIG graph into a PearlDoCalculus graph with root latents
-(`Completeness/PearlGraph.lean`); the later steps show that, with enough fuel,
-`idAlgorithm` and `IdAlgo.idCheck` on the translated graph give the same answer.
+This directory transfers that converse to `idAlgorithm`. A standard SWIG graph is
+translated into a PearlDoCalculus graph whose latents (the variables whose random copy is
+not observed) are roots (`Completeness/PearlGraph.lean`). On that translation, with a valid
+intervention, an observed outcome disjoint from it and fuel at least the number of base
+variables plus one, `idAlgorithm` returns exactly what `IdAlgo.idCheck` returns
+(`idAlgorithm_eq_idCheck`, in `Completeness/CheckerAgreement.lean`). With
+`Hedge.idCheck_iff`, `idAlgorithm` therefore says yes exactly when the effect is
+identifiable in PearlDoCalculus's sense for every choice of nonempty value types
+(`idAlgorithm_eq_true_iff_identifiable`).
+
+The supporting files compare the two checks step by step: closures and fuel on the
+PearlDoCalculus side (`PearlClosure`), observed sets lifted with their latent parents and
+the ancestor step (`PearlLift`), c-components (`PearlComponent`), the IDENTIFY recursion
+(`PearlRecursion`) and the split graph against the cut graph (`PearlSplit`).
 -/
