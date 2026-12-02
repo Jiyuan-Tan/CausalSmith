@@ -10,6 +10,7 @@ public import Causalean.SCM.ID.DiscreteID.Completeness.PearlLift
 public import Causalean.SCM.ID.DiscreteID.Completeness.PearlMass
 public import Causalean.SCM.ID.DiscreteID.Completeness.PearlRecursion
 public import Causalean.SCM.ID.DiscreteID.Completeness.PearlSplit
+public import Causalean.SCM.ID.DiscreteID.Completeness.RespModel
 public import PearlDoCalculus.Hedge.Complete
 
 /-! # Completeness of the ID algorithm
@@ -41,5 +42,8 @@ Toward the same converse for Causalean's own `IdentifiableUnder`, `LatentSum` wr
 observational point mass of a finite structural causal model as a sum over latent values,
 and `DoLatentSum` does the same for the post-intervention outcome law (the truncated
 factorisation, with the intervened variables pinned to their values). `PearlMass` gives the
-matching finite sums on PearlDoCalculus's side.
+matching finite sums on PearlDoCalculus's side. `RespModel` turns a PearlDoCalculus model on the
+translated graph into a Causalean model on the same graph (`respSCM`), when every observed node
+has a latent parent: the noise of each observed node moves into response functions carried by a
+chosen latent parent.
 -/
