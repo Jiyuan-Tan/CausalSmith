@@ -24,9 +24,9 @@ intervention set.
 * On the Causalean side (`respSCM_doKernelY_singleton_eq_sum`), the post-intervention law is a
   sum over observed assignments of the latent probability that the structural equations off the
   intervention set hold (`doKernelY_singleton_eq_sum`). Observed assignments of the response
-  model are values of the observed variables (`obsValEquiv`). The latent sum is computed as in
-  `RespObs`, except that the response functions of intervened variables are unconstrained and
-  sum out to one (`respSCM_latentSum_off`, `sum_response_imp`).
+  model are values of the observed variables (`obsValEquiv`). The latent sum is
+  `respSCM_latentSum_off` from `RespObs`: the response functions of intervened variables are
+  unconstrained and sum out to one.
 * On the PearlDoCalculus side (`doModel_marginal_eq_sum_lat`), the intervened model has the same
   marginals as the pinned model on the same graph, whose kernels on the intervention set are
   point masses (`pinModel`, `doModel_marginal_eq_pinModel`). Its marginal on the outcome set is a
@@ -37,7 +37,6 @@ intervention set.
 ## Main results
 
 * `pinModel`, `doModel_marginal_eq_pinModel`, `marginal_eq_sum_marginal`
-* `respSCM_latentSum_off`
 * `respSCM_doKernelY_singleton_eq_sum`, `doModel_marginal_eq_sum_lat`
 * `respSCM_doKernelY_singleton`
 -/
@@ -53,23 +52,6 @@ namespace Causalean.SCM.ID.Completeness
 open scoped ENNReal BigOperators
 
 universe u v
-
-/-- **Summing out a response function that may be unconstrained.** For [finite types of inputs
-and outputs](hyp:P,A), [weights on outputs for each input, summing to one for every
-input](hyp:g,hg), [an input](hyp:p₀), [an output](hyp:a) and [a condition](hyp:c), [the sum,
-over all functions from inputs to outputs that send the given input to the given output when the
-condition holds, of the product over inputs of the weight of the function's output is the weight
-of the given output at the given input when the condition holds, and one otherwise](goal). -/
-theorem sum_response_imp {P A : Type*} [Fintype P] [DecidableEq P] [Fintype A] [DecidableEq A]
-    (g : P → A → ℝ≥0∞) (hg : ∀ p, ∑ b, g p b = 1) (p₀ : P) (a : A) (c : Prop) [Decidable c] :
-    ∑ f : P → A, (if (c → f p₀ = a) then ∏ p, g p (f p) else 0) =
-      if c then g p₀ a else 1 := by
-  by_cases hc : c
-  · simp only [hc, true_implies, if_true]
-    exact sum_response g hg p₀ a
-  · simp only [hc, false_implies, if_true, if_false]
-    rw [← Fintype.prod_sum]
-    exact Finset.prod_eq_one fun p _ => hg p
 
 section Pin
 
@@ -228,88 +210,6 @@ def toPearlObsEquiv :
   rfl
 
 variable [∀ n, Fintype (α n)] [∀ n, DecidableEq (α n)]
-
-/-- **The latent sum for local consistency off an intervention set.** For [the response
-model](hyp:G,hlat,hG,M), [a fixed-value assignment](hyp:s), [a set of variables](hyp:X) and [an
-assignment of the observed nodes](hyp:x), [the latent probability that every structural equation
-outside the random copies of the set holds is the sum, over values of the latent variables, of
-the product of the model's latent probabilities and, over observed variables outside the set, the
-model's probability of the observed value given the parent values](goal). -/
-theorem respSCM_latentSum_off (hG : G.isStandard) (M : G.toPearlDAG.CausalModel α)
-    (s : ValuesOn G.fixed (swigΩ (RespΩ G hlat α))) (X : Finset N)
-    (x : ValuesOn G.observed (swigΩ (RespΩ G hlat α))) :
-    (respSCM G hlat hG M).latentProduct {ℓ | ∀ v (hv : v ∈ G.observed),
-        v ∉ X.image SWIGNode.random → (respSCM G hlat hG M).localConsistent s x v hv ℓ} =
-      ∑ uL : (∀ m : LatIdx G, α m.1),
-        (∏ m, M.kernel m.1 (latentNoParents G m.2) (uL m)) *
-          ∏ n : ObsIdx G, (if n.1 ∉ X then
-            M.kernel n.1 (paOf G (xFst G hlat x) uL n.1) (xFst G hlat x n) else 1) := by
-  classical
-  set a := xFst G hlat x with ha
-  refine (latentProduct_eq_sum _ _).trans ?_
-  refine ((latOfEquiv G hlat).sum_comp _).symm.trans ?_
-  refine (Fintype.sum_prod_type _).trans ?_
-  refine Finset.sum_congr rfl fun uL _ => ?_
-  set Φ : ∀ m : LatIdx G, RespFns G hlat α m.1 → ℝ≥0∞ := fun m ρ =>
-    M.kernel m.1 (latentNoParents G m.2) (uL m) *
-      ∏ w : Grp G hlat m,
-        ((if (w.1 ∉ X → ρ w (paOf G a uL w.1) = a ⟨w.1, w.2.1⟩) then 1 else 0) *
-          ∏ p, M.kernel w.1 p (ρ w p)) with hΦ
-  have hind : ∀ r : ∀ m : LatIdx G, RespFns G hlat α m.1,
-      (∏ m : LatIdx G, ∏ w : Grp G hlat m,
-        (if (w.1 ∉ X → r m w (paOf G a uL w.1) = a ⟨w.1, w.2.1⟩) then (1 : ℝ≥0∞) else 0)) =
-        if ∀ n : ObsIdx G, n.1 ∉ X →
-          r (latParIdx G hlat n) ⟨n.1, n.2, rfl⟩ (paOf G a uL n.1) = a n
-        then 1 else 0 := by
-    intro r
-    rw [← prod_obs_eq_prod_lat G hlat (fun m w =>
-      if (w.1 ∉ X → r m w (paOf G a uL w.1) = a ⟨w.1, w.2.1⟩) then (1 : ℝ≥0∞) else 0)]
-    exact Fintype.prod_boole
-  have hmemX : ∀ n : N, SWIGNode.random n ∈ X.image SWIGNode.random → n ∈ X := by
-    intro n hn
-    obtain ⟨d, hd, hdn⟩ := Finset.mem_image.mp hn
-    injection hdn with h
-    exact h ▸ hd
-  refine Eq.trans (b := ∑ r : (∀ m : LatIdx G, RespFns G hlat α m.1), ∏ m, Φ m (r m))
-    (Finset.sum_congr rfl fun r _ => ?_) ?_
-  · rw [latOfEquiv_apply, respSCM_latentWeight]
-    have hprod : ∏ m, Φ m (r m) =
-        (∏ m : LatIdx G, ∏ w : Grp G hlat m,
-          (if (w.1 ∉ X → r m w (paOf G a uL w.1) = a ⟨w.1, w.2.1⟩) then (1 : ℝ≥0∞) else 0)) *
-        ∏ m : LatIdx G, respWeightPair G hlat M m.2 (uL m) (r m) := by
-      simp only [hΦ, respWeightPair, Finset.prod_mul_distrib]
-      ring
-    rw [hprod, hind]
-    by_cases hc : ∀ n : ObsIdx G, n.1 ∉ X →
-        r (latParIdx G hlat n) ⟨n.1, n.2, rfl⟩ (paOf G a uL n.1) = a n
-    · rw [if_pos hc, one_mul]
-      refine if_pos fun v hv hvX => ?_
-      obtain ⟨k, rfl⟩ := G.observed_is_random v hv
-      exact (respSCM_localConsistent_iff G hlat hG M s x uL r ⟨k, hv⟩).mpr
-        (hc ⟨k, hv⟩ fun hk => hvX (Finset.mem_image_of_mem _ hk))
-    · rw [if_neg hc, zero_mul]
-      refine if_neg fun h => hc fun n hnX => ?_
-      exact (respSCM_localConsistent_iff G hlat hG M s x uL r n).mp
-        (h _ n.2 fun hm => hnX (hmemX n.1 hm))
-  · refine (Fintype.prod_sum Φ).symm.trans ?_
-    have hΦsum : ∀ m : LatIdx G, ∑ ρ, Φ m ρ =
-        M.kernel m.1 (latentNoParents G m.2) (uL m) *
-          ∏ w : Grp G hlat m, (if w.1 ∉ X then
-            M.kernel w.1 (paOf G a uL w.1) (a ⟨w.1, w.2.1⟩) else 1) := by
-      intro m
-      simp only [hΦ]
-      have hps := Fintype.prod_sum (fun (w : Grp G hlat m) (f : PVals G α w.1 → α w.1) =>
-        (if (w.1 ∉ X → f (paOf G a uL w.1) = a ⟨w.1, w.2.1⟩) then (1 : ℝ≥0∞) else 0) *
-          ∏ p, M.kernel w.1 p (f p))
-      beta_reduce at hps
-      rw [← Finset.mul_sum, ← hps]
-      congr 1
-      refine Finset.prod_congr rfl fun w _ => ?_
-      simp only [boole_mul]
-      exact sum_response_imp (fun p b => M.kernel w.1 p b) (fun p => pmf_sum_eq_one _) _ _ _
-    rw [Finset.prod_congr rfl fun m _ => hΦsum m, Finset.prod_mul_distrib,
-      ← prod_obs_eq_prod_lat G hlat (fun m w => if w.1 ∉ X then
-        M.kernel w.1 (paOf G a uL w.1) (a ⟨w.1, w.2.1⟩) else 1)]
 
 /-- **The interventional law of the response model as a sum.** For [the response
 model](hyp:G,hlat,hG,M), [an intervention on observed variables](hyp:X,hObs,hFix), [an outcome
