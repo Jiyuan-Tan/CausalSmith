@@ -11,6 +11,7 @@ public import Causalean.SCM.ID.DiscreteID.Completeness.PearlMass
 public import Causalean.SCM.ID.DiscreteID.Completeness.PearlRecursion
 public import Causalean.SCM.ID.DiscreteID.Completeness.PearlSplit
 public import Causalean.SCM.ID.DiscreteID.Completeness.RespModel
+public import Causalean.SCM.ID.DiscreteID.Completeness.RespObs
 public import PearlDoCalculus.Hedge.Complete
 
 /-! # Completeness of the ID algorithm
@@ -45,5 +46,6 @@ factorisation, with the intervened variables pinned to their values). `PearlMass
 matching finite sums on PearlDoCalculus's side. `RespModel` turns a PearlDoCalculus model on the
 translated graph into a Causalean model on the same graph (`respSCM`), when every observed node
 has a latent parent: the noise of each observed node moves into response functions carried by a
-chosen latent parent.
+chosen latent parent. `RespObs` shows that the response model has the same observed law, so
+positivity and observational equivalence carry over.
 -/
