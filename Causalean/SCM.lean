@@ -37,6 +37,7 @@ public import Causalean.SCM.ID.Density.QMass
 public import Causalean.SCM.ID.Density.ReferenceMeasure
 public import Causalean.SCM.ID.Density.TianMassBridge
 public import Causalean.SCM.ID.DiscreteID.Checker
+public import Causalean.SCM.ID.DiscreteID.Completeness
 public import Causalean.SCM.ID.DiscreteID.Mass
 public import Causalean.SCM.ID.DiscreteID.Positive
 public import Causalean.SCM.ID.DoLawTransport
