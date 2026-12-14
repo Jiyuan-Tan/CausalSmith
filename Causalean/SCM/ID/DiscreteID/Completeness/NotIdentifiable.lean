@@ -30,9 +30,12 @@ equivalent (`respSCM_discretePositive`, `respSCM_obsEquiv`), and their post-inte
 are the PearlDoCalculus ones (`respSCM_doKernelY_singleton`), so they differ at the lifted
 assignment (`liftVals`).
 
-The hypothesis that every observed node has a latent parent is not proved necessary here.
-`notes/part-b-analysis.md` on the branch `bridge-notes` gives a counterexample, not formalized,
-showing that it cannot simply be dropped.
+The hypothesis that every observed node has a latent parent is not proved necessary here, but
+it cannot simply be dropped (counterexample, not formalized): take observed `x, r, y`, a latent
+`u`, edges `u → x`, `u → r`, `x → r`, `r → y`, `X = {x}` and `Y = {y}`. The sets `{r}` and
+`{x, r}` form a hedge, so `idAlgorithm` returns false. But `y` has no latent parent, so in a
+positive model it is a deterministic function of `r` and its value space has one element;
+the query is then identified for every inhabited class.
 
 ## Main results
 

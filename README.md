@@ -161,7 +161,7 @@ not included.
 **Causalean alone.** If you want the library without the pipeline, download
 `causalean-src-latest.tar.zst` from the
 [`build-cache` release](https://github.com/Jiyuan-Tan/CausalSmith/releases/tag/build-cache):
-the library sources, its two vendored dependencies and the Lake files. Unpack it,
+the library sources, its three vendored dependencies and the Lake files. Unpack it,
 then run `lake exe cache get`, `scripts/fetch_build_cache.sh` and `lake build`
 inside it; its README shows how to `require` it from your own project.
 
@@ -374,13 +374,18 @@ A full `lake build` is slow. When iterating, build a single module —
 `lake build Causalean.PO.ID.Exact.Frontdoor` — or use `lean-lsp-mcp` for
 incremental diagnostics without a build.
 
-A fresh clone builds with no extra setup: the one non-Mathlib dependency,
-`FoML` (Rademacher-complexity foundations, consumed by
-`Causalean/Stat/Concentration/`, `Causalean/Estimation/`, `Causalean/ML/`), is a
-vendored, MIT-licensed adaptation of
-[`auto-res/lean-rademacher`](https://github.com/auto-res/lean-rademacher) carried
-in-tree under [`third_party/lean-rademacher/`](third_party/lean-rademacher/) (see
-its `UPSTREAM.md`). See [`CausalSmith/doc/SETUP.md`](CausalSmith/doc/SETUP.md) for
+A fresh clone builds with no extra setup: the non-Mathlib dependencies are
+vendored in-tree under [`third_party/`](third_party/), each with an `UPSTREAM.md`:
+
+- `FoML` (Rademacher-complexity foundations, consumed by
+  `Causalean/Stat/Concentration/`, `Causalean/Estimation/`, `Causalean/ML/`), an
+  MIT-licensed adaptation of
+  [`auto-res/lean-rademacher`](https://github.com/auto-res/lean-rademacher);
+- `optlib` (first-order KKT conditions), an Apache-2.0 adaptation of
+  [`optsuite/optlib`](https://github.com/optsuite/optlib);
+- `PearlDoCalculus` (completeness of the ID algorithm, the base of
+  `Causalean/SCM/ID/DiscreteID/Completeness/`), an unmodified Apache-2.0 copy of
+  [`Johaan70/PearlDoCalculus`](https://github.com/Johaan70/PearlDoCalculus). See [`CausalSmith/doc/SETUP.md`](CausalSmith/doc/SETUP.md) for
 the pipeline's additional prerequisites.
 
 ## Documentation
@@ -412,6 +417,14 @@ npm run embed:library && npm run lint:embeddings     # semantic search tier (opt
 
 Run `npm run doc:check` before committing to confirm `doc/API.md` is in sync; CI
 (`.github/workflows/kb-lint.yml`) runs the knowledge-base and NL-crosslink lints.
+
+## Acknowledgements
+
+- Johan ([@Johaan70](https://github.com/Johaan70)) contributed the completeness of
+  the ID checker (`Causalean/SCM/ID/DiscreteID/Completeness/`): `idAlgorithm` returns
+  `true` exactly when the interventional query is identifiable. It builds on his
+  [PearlDoCalculus](https://github.com/Johaan70/PearlDoCalculus) library, vendored
+  under `third_party/PearlDoCalculus/`.
 
 ## License
 

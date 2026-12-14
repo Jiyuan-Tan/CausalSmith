@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Package the Causalean library alone, for use without the CausalSmith pipeline: the library
-# sources, its two vendored dependencies and the Lake files, from one commit.
+# sources, its three vendored dependencies and the Lake files, from one commit.
 #
 #   scripts/package_causalean_src.sh [OUT.tar.zst] [REV]     # default: causalean-src-<sha>.tar.zst, HEAD
 #
@@ -45,7 +45,7 @@ To depend on it from your own project, add to your \`lakefile.toml\`:
     path = "path/to/causalean"
 
 \`doc/API.md\` orients by module; every declaration's docstring opens with a plain-English
-statement. Licensed under Apache 2.0 (see \`LICENSE\`, \`NOTICE\`); the two vendored libraries under
+statement. Licensed under Apache 2.0 (see \`LICENSE\`, \`NOTICE\`); the three vendored libraries under
 \`third_party/\` keep their own licenses.
 README
 tar -C "$tmp" -cf - causalean | zstd -q -T0 -19 -f -o "$OUT"

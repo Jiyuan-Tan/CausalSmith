@@ -187,8 +187,10 @@ theorem idAlgorithm_success_toRec
 [the corresponding interventional query is identified within that class](goal).
 
 This packages the recursive Tian–Shpitser identification-soundness result
-(`id_sound_rec_discrete`) behind a one-sided computable acceptance test.  A
-`false` result carries no nonidentifiability or hedge claim. -/
+(`id_sound_rec_discrete`) behind a computable acceptance test. The converse, that a
+`false` result means the query is not identifiable when every observed node has a latent
+parent, is `idAlgorithm_eq_true_iff_identifiableUnder` in
+`Causalean.SCM.ID.DiscreteID.Completeness`. -/
 theorem idAlgorithm_sound
     [∀ n, StandardBorelSpace (Ω n)] [∀ n, Nonempty (Ω n)]
     [∀ n, Fintype (Ω n)] [∀ n, MeasurableSingletonClass (Ω n)]
