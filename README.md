@@ -385,8 +385,10 @@ vendored in-tree under [`third_party/`](third_party/), each with an `UPSTREAM.md
   [`optsuite/optlib`](https://github.com/optsuite/optlib);
 - `PearlDoCalculus` (completeness of the ID algorithm, the base of
   `Causalean/SCM/ID/DiscreteID/Completeness/`), an unmodified Apache-2.0 copy of
-  [`Johaan70/PearlDoCalculus`](https://github.com/Johaan70/PearlDoCalculus). See [`CausalSmith/doc/SETUP.md`](CausalSmith/doc/SETUP.md) for
-the pipeline's additional prerequisites.
+  [`Johaan70/PearlDoCalculus`](https://github.com/Johaan70/PearlDoCalculus).
+
+See [`CausalSmith/doc/SETUP.md`](CausalSmith/doc/SETUP.md) for the pipeline's
+additional prerequisites.
 
 ## Documentation
 
